@@ -1,0 +1,14 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h2>Add Booking</h2>
+
+<form method="post">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    Flight: <input type="text" name="flight"><br><br>
+    Date: <input type="date" name="date"><br><br>
+    <button type="submit">Add</button>
+</form>
+
+{% endblock %}

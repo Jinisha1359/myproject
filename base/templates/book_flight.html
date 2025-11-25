@@ -1,0 +1,57 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'book.css' %}">
+
+<div class="ticket-container">
+
+    <h2 class="title">Flight Ticket – Confirm Booking</h2>
+
+    <form method="POST" class="ticket-form">
+        {% csrf_token %}
+
+        <h3 class="section-title">Flight Details</h3>
+
+        <label>Airline</label>
+        <input type="text" value="{{ flight.airline }}" readonly>
+
+        <label>From</label>
+        <input type="text" value="{{ flight.depart }}" readonly>
+
+        <label>To</label>
+        <input type="text" value="{{ flight.arrive }}" readonly>
+
+        <label>Departure Time</label>
+        <input type="text" value="{{ flight.departure_time }}" readonly>
+
+        <label>Arrival Time</label>
+        <input type="text" value="{{ flight.arrival_time }}" readonly>
+
+        <label>Price</label>
+        <input type="text" value="₹ {{ flight.price }}" readonly>
+
+
+        <h3 class="section-title">Passenger Details</h3>
+
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Your Email</label>
+        <input type="email" name="email" required>
+
+        <label>Your Phone</label>
+        <input type="text" name="phone" required>
+
+        <label>Your Address</label>
+        <input type="text" name="address" required>
+
+        <label>No. of Seats</label>
+        <input type="number" name="seats" min="1" value="1" required>
+
+        <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+
+</div>
+
+{% endblock %}

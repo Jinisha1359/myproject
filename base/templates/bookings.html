@@ -1,0 +1,45 @@
+{% extends 'main.html' %}
+{% block content %}
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'bookings.css' %}">
+
+
+<h2 class="title">Your Bookings</h2>
+
+{% for b in bookings %}
+<div class="booking-card">
+
+    <!-- LEFT: CUSTOMER DETAILS -->
+    <div class="left">
+        <h3>Passenger Details</h3>
+        <p><strong>Name:</strong> {{ b.passenger_name }}</p>
+        <p><strong>Email:</strong> {{ b.passenger_email }}</p>
+        <p><strong>Phone:</strong> {{ b.passenger_phone }}</p>
+        <p><strong>Seats:</strong> {{ b.seats }}</p>
+        <p><strong>Booked At:</strong> {{ b.booked_at }}</p>
+    </div>
+
+    <!-- CENTER: FLIGHT DETAILS -->
+    <div class="center">
+        <h3>{{ b.flight.airline }}</h3>
+        <p><strong>Flight Code:</strong> {{ b.flight.id }}</p>
+        <p><strong>Route:</strong> {{ b.flight.depart }} → {{ b.flight.arrive }}</p>
+
+        <!-- Update Button -->
+        <a href="{% url 'update_booking' b.id %}" class="update-btn">Update Details</a>
+    </div>
+
+    <!-- RIGHT: TIME & PRICE -->
+    <div class="right">
+        <h3>Schedule</h3>
+        <p><strong>Departure:</strong> {{ b.flight.departure_time }}</p>
+        <p><strong>Arrival:</strong> {{ b.flight.arrival_time }}</p>
+        <p><strong>Price:</strong> ₹{{ b.flight.price }}</p>
+        <a href="{% url 'cancel_booking' b.id %}" class="cancel-btn">Cancel Booking</a>
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}

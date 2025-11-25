@@ -1,0 +1,46 @@
+{% extends "main.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'home.css' %}">
+<section class="hero">
+  <h1>Find your next flight</h1>
+  <form method="get" class="search-form" id="search-form">
+    <div class="row">
+      <div class="field">
+        <label>From</label>
+        <input name="from" value="{{ q_from }}" placeholder="e.g. Kochi (COK)">
+      </div>
+      <div class="field">
+        <label>To</label>
+        <input name="to" value="{{ q_to }}" placeholder="e.g. Bangalore (BLR)">
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn">Search Flights</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="flights-list">
+  <h2>Available Flights</h2>
+  <div class="cards">
+    {% for f in flights %}
+      <div class="card">
+        <div class="card-left">
+          <div class="airline">{{ f.airline }}</div>
+          <div class="code">{{ f.code }}</div>
+          <div class="route">{{ f.depart }} → {{ f.arrive }}</div>
+          <div class="time">{{ f.depart_time }} — {{ f.arrive_time }}</div>
+        </div>
+        <div class="card-right">
+          <div class="price">₹ {{ f.price }}</div>
+          <a class="btn outline" href="{% url 'book_flight' f.id %}">Book Now</a>
+        </div>
+      </div>
+    {% empty %}
+      <p>No flights found.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

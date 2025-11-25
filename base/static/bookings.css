@@ -1,0 +1,38 @@
+.booking-card {
+    display: flex;
+    justify-content: space-between;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 15px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.booking-card > div {
+    width: 32%;
+}
+
+.booking-card h3 {
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+.update-btn, .cancel-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.update-btn {
+    background: #1a73e8;
+    color: white;
+}
+
+.cancel-btn {
+    background: #e53935;
+    color: white;
+}

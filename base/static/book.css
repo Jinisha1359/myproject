@@ -1,0 +1,55 @@
+.ticket-container {
+    width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.ticket-form label {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.ticket-form input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 3px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+}
+
+.ticket-form input[readonly] {
+    background: #eaeaea;
+    font-weight: bold;
+}
+
+.btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    background: #0066ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #004ecc;
+}

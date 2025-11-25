@@ -1,0 +1,67 @@
+/* ===========================
+   TOP NAVBAR
+=========================== */
+.topbar {
+    width: 100%;
+    background: #ffffff;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Brand / Logo */
+.topbar .brand {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0056ff;
+}
+
+/* Nav links list */
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Individual nav link */
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.2s ease;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+/* Hover effect */
+.nav-links li a:hover {
+    background: #0056ff;
+    color: white;
+}
+
+/* Active link (optional) */
+.nav-links li a.active {
+    background: #0056ff;
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .topbar .brand {
+        font-size: 20px;
+    }
+}
